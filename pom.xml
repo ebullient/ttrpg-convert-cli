@@ -47,7 +47,7 @@
         <!-- Quarkus -->
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.1</quarkus.platform.version>
         <!-- Libraries -->
         <assertj.version>3.27.7</assertj.version>
         <evalex.version>3.8.0</evalex.version>
@@ -327,7 +327,7 @@
                 <maven.javadoc.skip>true</maven.javadoc.skip>
                 <quarkus.native.enabled>true</quarkus.native.enabled>
                 <quarkus.package.jar.enabled>false</quarkus.package.jar.enabled>
-                <quarkus.package.add-runner-suffix>false</quarkus.package.add-runner-suffix>
+                <quarkus.package.jar.add-runner-suffix>false</quarkus.package.jar.add-runner-suffix>
                 <quarkus.package.output-name>${native.executable.name}</quarkus.package.output-name>
                 <skipTests>true</skipTests>
                 <skipITs>false</skipITs>
