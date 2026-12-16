@@ -33,6 +33,7 @@
         <revision>399-SNAPSHOT</revision>
         <!-- Build -->
         <clean-plugin.version>3.5.0</clean-plugin.version>
+        <jar-plugin.version>3.5.1</jar-plugin.version>
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
         <maven.compiler.release>21</maven.compiler.release>
         <formatter-plugin.version>2.29.0</formatter-plugin.version>
@@ -193,6 +194,17 @@
                 <version>${compiler-plugin.version}</version>
                 <configuration>
                     <parameters>true</parameters>
+                </configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>${jar-plugin.version}</version>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Automatic-Module-Name>dev.ebullient.ttrpg.convert.cli</Automatic-Module-Name>
+                        </manifestEntries>
+                    </archive>
                 </configuration>
             </plugin>
             <plugin>
