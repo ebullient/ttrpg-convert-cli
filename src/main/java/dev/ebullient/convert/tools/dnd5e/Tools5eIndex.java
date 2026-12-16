@@ -74,6 +74,8 @@ public class Tools5eIndex implements JsonSource, ToolsIndex {
 
     private final Map<String, String> aliases = new TreeMap<>(); // --index
     private final Map<String, String> reprints = new TreeMap<>(); // --index
+    /** Keys dropped because they are flagged as reprinted (isReprinted) but have no alias to a newer version */
+    private final Set<String> droppedReprints = new HashSet<>();
     private final Map<String, String> subraceMap = new TreeMap<>(); // --index
     private final Map<String, String> nameToLink = new HashMap<>();
 
@@ -642,6 +644,7 @@ public class Tools5eIndex implements JsonSource, ToolsIndex {
         }
         if (SourceField.isReprinted.booleanOrDefault(jsonSource, false)) {
             tui().logf(Msg.REPRINT, "(--->| isReprint) %s", finalKey);
+            droppedReprints.add(finalKey);
             return true; // this is a reprint, but we have no alias..
         }
         return false; // keep
@@ -669,7 +672,7 @@ public class Tools5eIndex implements JsonSource, ToolsIndex {
                 //   classfeature|ability score improvement|barbarian|phb|8|phb
                 //   classfeature|ability score improvement|barbarian|xphb|12|xphb
                 String classKey = ClassFeatureKeyData.fromKey(key).toParentKey().toKey();
-                boolean reprinted = reprints.containsKey(classKey);
+                boolean reprinted = reprints.containsKey(classKey) || droppedReprints.contains(classKey);
                 if (!reprinted && Tools5eSources.includedByConfig(classKey)) {
                     // Only keep the class feature if the parent class is not a reprint.
                     classFeatures.computeIfAbsent(classKey, k -> new HashSet<>()).add(key);
@@ -695,7 +698,7 @@ public class Tools5eIndex implements JsonSource, ToolsIndex {
                 boolean scIncluded = Tools5eSources.includedByConfig(scKey);
                 boolean scReprint = reprints.containsKey(scKey);
 
-                if (scReprint) {
+                if (scReprint || droppedReprints.contains(scKey)) {
                     // the subclass (including its features) was reprinted.
                     return false; // remove it
                 }
@@ -704,6 +707,9 @@ public class Tools5eIndex implements JsonSource, ToolsIndex {
                 String classKey = keyData.toParentKey().toParentKey().toKey();
                 boolean classIncluded = Tools5eSources.includedByConfig(classKey);
                 String classReprint = reprints.get(classKey);
+                if (classReprint == null && droppedReprints.contains(classKey)) {
+                    return false; // class was reprinted (no alias); the subclass has no parent
+                }
 
                 tui().logf(Msg.CLASSES, "%s\n\t(%5s) %s -> %s\n\t(%5s) %s -> %s", key,
                         classReprint != null, classKey, classReprint,
