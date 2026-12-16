@@ -20,7 +20,7 @@ If there isn't an issue yet, open one! Be as specific as you can, and include th
 
 ## Build and test the CLI
 
-[Install Java](https://adoptium.net/installation/). This project requires Java 17.
+[Install Java](https://adoptium.net/installation/). This project requires Java 21.
 
 - **Use maven:** `./mvnw install`
 - **Use the Quarkus CLI**: `quarkus build`
@@ -37,7 +37,7 @@ gh repo clone Pf2eToolsOrg/Pf2eTools sources/Pf2eTools -- --depth=1
 ```
 
 > [!NOTE]
-> Java 17 and Java 21 will work without issue.
+> Java 21 and Java 25 will work without issue.
 > There are known issues with picocli and Java 24; avoid it.
 
 ### Building native images
