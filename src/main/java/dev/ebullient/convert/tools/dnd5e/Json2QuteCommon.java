@@ -387,6 +387,11 @@ public class Json2QuteCommon implements JsonSource {
                         profs.add(String.format("the %s skill",
                                 joinConjunct(" or ", skills)));
                     }
+                    case "tool" -> {
+                        List<String> tools = new ArrayList<>();
+                        prof.getValue().forEach(x -> tools.add(replaceText(x.asText())));
+                        profs.add(joinConjunct(" or ", tools));
+                    }
                     default -> {
                         tui().warnf(Msg.UNKNOWN, "unknown proficiency prereq %s from %s / %s",
                                 p.toString(), getSources().getKey(), parseState().getSource());
