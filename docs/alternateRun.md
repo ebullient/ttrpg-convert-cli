@@ -30,7 +30,7 @@ JBang is a tool designed to simplify Java application execution. By eliminating 
     🚧 If you want the latest [_unreleased snapshot_][]:
 
     ```shell
-    jbang app install --name ttrpg-convert --force --fresh https://github.com/ebullient/ttrpg-convert-cli/releases/download/299-SNAPSHOT/ttrpg-convert-cli-299-SNAPSHOT-runner.jar
+    jbang app install --name ttrpg-convert --force --fresh https://github.com/ebullient/ttrpg-convert-cli/releases/download/399-SNAPSHOT/ttrpg-convert-cli-399-SNAPSHOT-runner.jar
     ```
 
     > 🔹 Feel free to use an alternate alias by replacing the value specified as the name.
@@ -139,7 +139,7 @@ To run the CLI, you will need to have **Java 17** installed on your system.
     🚧 If you are using the [_unreleased snapshot_][], use the following command:
 
     ```shell
-    java -jar ttrpg-convert-cli-299-SNAPSHOT-runner.jar --help
+    java -jar ttrpg-convert-cli-399-SNAPSHOT-runner.jar --help
     ```
 
 To run commands, replace `ttrpg-convert` with `java -jar ttrpg-convert-cli-...`
@@ -171,15 +171,15 @@ This is a Quarkus project that uses Maven as its build tool.
     - Build with the Quarkus CLI: `quarkus build`
     - Build with the Maven wrapper: `./mvnw install`
 
-4. Verify the build: `java -jar target/ttrpg-convert-cli-299-SNAPSHOT-runner.jar --help`
+4. Verify the build: `java -jar target/ttrpg-convert-cli-399-SNAPSHOT-runner.jar --help`
 
 To run commands, either:
 
-- Replace `ttrpg-convert` with `java -jar target/ttrpg-convert-cli-299-SNAPSHOT-runner.jar`, or
+- Replace `ttrpg-convert` with `java -jar target/ttrpg-convert-cli-399-SNAPSHOT-runner.jar`, or
 - Use JBang to create an alias that points to the built jar:
 
     ```shell
-    jbang app install --name ttrpg-convert --force --fresh ~/.m2/repository/dev/ebullient/ttrpg-convert-cli/299-SNAPSHOT/ttrpg-convert-cli-299-SNAPSHOT-runner.jar
+    jbang app install --name ttrpg-convert --force --fresh ~/.m2/repository/dev/ebullient/ttrpg-convert-cli/399-SNAPSHOT/ttrpg-convert-cli-399-SNAPSHOT-runner.jar
     ```
 
     > 🔹 Use an alternate alias by replacing the value specified as the name: `--name ttrpg-convert`, and adjust the commands accordingly.
