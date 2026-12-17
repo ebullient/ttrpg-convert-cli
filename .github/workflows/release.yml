@@ -107,7 +107,7 @@ jobs:
     with:
       artifact: ${{ needs.build_tag.outputs.artifact }}
       version: ${{ needs.build_tag.outputs.version }}
-      native_java_version: 25
+      native_java_version: 25.0.4
     secrets: inherit
 
   release:
