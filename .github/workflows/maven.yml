@@ -14,7 +14,7 @@ on:
       - "ide-config"
 
 env:
-  JAVA_VERSION: 21
+  JAVA_VERSION: 25
   JAVA_DISTRO: temurin
   NATIVE_JAVA_VERSION: 25.4
   GRAALVM_DIST: graalvm-community
@@ -99,10 +99,11 @@ jobs:
           cache_key: ${{ needs.build.outputs.cache_key }}
 
       - name: Native build with Maven
-        uses: ebullient/workflows/.github/actions/native-build@348c59da26b487e1cd40cc9c485a25b3bc43933e # 0.2.4
+        uses: ebullient/workflows/.github/actions/native-build@main
         with:
           artifact: ${{ needs.metadata.outputs.artifact }}
           version: ${{ needs.metadata.outputs.snapshot }}
+          java-version: ${{ env.JAVA_VERSION }}
           native-java-version: ${{ env.NATIVE_JAVA_VERSION }}
           distribution: ${{ env.GRAALVM_DIST }}
           matrix-os: ${{ matrix.os }}
