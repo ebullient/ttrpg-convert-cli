@@ -218,6 +218,7 @@ _Support content creators. Only use or include sources that you own._
 | XSAC | Sage Advice Compendium (2025) | book |
 | XScreen | Dungeon Master's Screen (2024) | book |
 | XScreenRHW | Dungeon Master's Screen; Ravenloft: The Horrors Within | book |
+| XScreenWoW | Dungeon Master's Screen; World of Warcraft | book |
 
 ### 5eTools Alternate abbreviation mapping
 

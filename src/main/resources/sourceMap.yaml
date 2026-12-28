@@ -604,6 +604,9 @@ config5e:
     XScreenRHW:
       name: "Dungeon Master's Screen; Ravenloft: The Horrors Within"
       date: "2026-06-16"
+    XScreenWoW:
+      name: "Dungeon Master's Screen; World of Warcraft"
+      date: "2026-11-17"
   longToAbv:
     ALCurseOfStrahd: "ALCoS"
     ALElementalEvil: "ALEE"
