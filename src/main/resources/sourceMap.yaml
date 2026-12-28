@@ -334,6 +334,9 @@ config5e:
     MisMV1:
       name: "Misplaced Monsters: Volume 1"
       date: "2023-05-03"
+    MisMV2:
+      name: "Misplaced Monsters: Volume 2"
+      date: "2026-12-02"
     NF:
       name: "Netheril's Fall"
       date: "2025-11-11"

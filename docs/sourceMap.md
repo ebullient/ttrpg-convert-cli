@@ -128,6 +128,7 @@ _Support content creators. Only use or include sources that you own._
 | MTF | Mordenkainen's Tome of Foes | book |
 | MaBJoV | Minsc and Boo's Journal of Villainy | book |
 | MisMV1 | Misplaced Monsters: Volume 1 | reference |
+| MisMV2 | Misplaced Monsters: Volume 2 | reference |
 | NF | Netheril's Fall | book |
 | NRH | NERDS Restoring Harmony | reference |
 | NRH-ASS | NERDS Restoring Harmony: A Sticky Situation | adventure |
